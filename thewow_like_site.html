@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Electron V3 (Remake)</title>
+<meta name="description" content="Dark landing page template with frosted cards and hero section." />
+<style>
+  :root{
+    --bg-image: url('background.jpg'); /* Replace with your image or an Unsplash URL */
+    --accent: #6ee7b7;
+    --muted: #a9b6c0;
+    --card-bg: rgba(255,255,255,0.03);
+    --glass-border: rgba(255,255,255,0.06);
+    --maxw: 1180px;
+    --radius: 12px;
+  }
+
+  /* Reset + base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+    color:#e9f0f6;
+    background:linear-gradient(180deg, rgba(3,8,12,0.6), rgba(3,8,12,0.85)), var(--bg-image) center/cover fixed no-repeat;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Header */
+  header{
+    position:sticky;
+    top:0;
+    z-index:40;
+    backdrop-filter: blur(6px) saturate(120%);
+    background: linear-gradient(180deg, rgba(6,12,16,0.45), rgba(6,12,16,0.25));
+    border-bottom: 1px solid rgba(255,255,255,0.02);
+  }
+  .nav{
+    max-width:var(--maxw);
+    margin:10px auto;
+    padding:12px 20px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{
+    width:44px;height:44px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent), #60a5fa);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:#082022;
+    box-shadow:0 6px 18px rgba(2,6,9,0.6), inset 0 -6px 18px rgba(255,255,255,0.03);
+  }
+  .brand .title{font-weight:700}
+  nav{margin-left:20px}
+  nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+  nav a{
+    color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px;
+  }
+  nav a:hover{background:rgba(255,255,255,0.02);color:#fff}
+
+  .spacer{margin-left:auto;display:flex;gap:12px;align-items:center}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* Main layout */
+  .container{max-width:var(--maxw);margin:36px auto;padding:0 20px}
+  .hero{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    justify-content:space-between;
+    padding:48px 0 20px;
+  }
+  .hero .left{flex:1;min-width:280px}
+  h1{font-size:56px;margin:0 0 8px;line-height:1;color:#ffffff;text-shadow:0 8px 32px rgba(0,0,0,0.6)}
+  .subtitle{color:var(--muted);margin:0 0 18px;max-width:720px}
+  .cta{display:flex;gap:12px;align-items:center}
+  .btn{
+    border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;
+    background:linear-gradient(90deg,#10b981,#60a5fa);color:#052023;box-shadow:0 6px 20px rgba(2,6,9,0.6);
+  }
+  .btn.secondary{
+    background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Right panel example code preview */
+  .preview{
+    width:360px;min-width:220px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(6px) saturate(110%);
+  }
+  pre{margin:0;white-space:pre-wrap;font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;font-size:13px;color:#dbeefd;background:transparent}
+
+  /* Features grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:34px;
+  }
+  .card{
+    background:var(--card-bg);
+    padding:22px;border-radius:var(--radius);
+    border:1px solid var(--glass-border);
+    min-height:140px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow: 0 20px 48px rgba(2,6,9,0.7) }
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+
+  /* Footer */
+  footer{max-width:var(--maxw);margin:54px auto 80px;padding:0 20px;color:var(--muted);font-size:14px}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:44px}
+    .preview{display:none}
+  }
+  @media (max-width:640px){
+    .hero{flex-direction:column;align-items:flex-start}
+    h1{font-size:34px}
+    .grid{grid-template-columns:1fr}
+    .nav{padding:10px}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>
+          <div class="title">Electron V3 (Remake)</div>
+          <div class="small">latest verison...</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#download">Download</a></li>
+        </ul>
+      </nav>
+
+      <div class="spacer">
+        <div class="small">v3</div>
+        <a class="small" href="#" style="color:var(--muted);text-decoration:none"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div class="left">
+        <h1>Today, Powerful Executor With Good UI</h1>
+        <p class="subtitle">A clean, dark hero layout with frosted feature cards.  and copy to make a unique landing page for your executor.</p>
+
+        <div class="cta">
+          <button class="btn" onclick="primaryAction()">Download ▾</button>
+          <button class="btn secondary" onclick="secondaryAction()">Join Discord</button>
+        </div>
+      </div>
+
+      <aside class="preview" aria-hidden="true">
+        <pre><code>// example quick-preview
+Title: Synced, atmospheric landing
+Theme: dark + frosted cards
+Layout: hero + features</code></pre>
+      </aside>
+    </section>
+
+    <section id="features" aria-label="Key features">
+      <div class="grid">
+        <div class="card">
+          <h3>Powerful</h3>
+          <p>Designed for clarity and rapid editing — easy to adapt to any project, with sensible defaults and clear typography.</p>
+        </div>
+        <div class="card">
+          <h3>Lightweight</h3>
+          <p>beautiful UI, you might download .exe and you're ready to go.</p>
+        </div>
+        <div class="card">
+          <h3>Stable</h3>
+          <p>Strong Powerful Executor With Proof.</p>
+        </div>
+        <div class="card">
+          <h3>Private</h3>
+          <p>Don't need leak or discord and other in public.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" style="margin-top:36px">
+      <h2 style="color:#fff">Quick setup</h2>
+      <p class="small">To use this template:</p>
+      <ol class="small">
+        <li>Download  <code>background.jpg</code> Waiting for Downloaded.</li>
+        <li>Customize headings, feature text, and buttons to match you..</li>
+        <li>then Click Inject and roblox enjoy!.</li>
+      </ol>
+
+      <pre style="margin-top:14px"><code>// Made by er.</code></pre>
+    </section>
+
+    <section id="contact" style="margin-top:36px">
+      <h2 style="color:#fff">Contact</h2>
+      <p class="small">Questions? Replace this with your contact or community links.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><strong>Electron V3 (Remake)</strong> — dark landing template</div>
+      <div class="small">Made for quick demos • Static & lightweight</div>
+    </div>
+  </footer>
+
+<script>
+  // Small example JS for buttons
+  function primaryAction(){
+    alert("Primary action — implement download or link here.");
+  }
+  function secondaryAction(){
+    alert("Secondary action — link to your community or server.");
+  }
+
+  // Smooth anchor scroll
+  document.addEventListener('click', function(e){
+    const a = e.target.closest('a[href^="#"]');
+    if(a){
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+</script>
+</body>
+</html>
